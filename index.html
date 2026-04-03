@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zanzibar's Timeless Heritage | Historical Sites of Zanzibar</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fef7e8;  /* warm stone feel */
+      font-family: 'Inter', sans-serif;
+      color: #2e241f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e9dbcf;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b87c4f;
+      border-radius: 10px;
+    }
+
+    /* header hero */
+    .hero {
+      background: linear-gradient(105deg, #1f2c1b 0%, #2e3b2c 100%);
+      color: #fef0e0;
+      padding: 3rem 2rem 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "⚓";
+      font-size: 14rem;
+      opacity: 0.08;
+      position: absolute;
+      bottom: -40px;
+      right: 0px;
+      font-family: monospace;
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+    .hero .tagline {
+      font-size: 1.2rem;
+      font-weight: 400;
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.9;
+      border-top: 1px solid rgba(255,225,190,0.4);
+      display: inline-block;
+      padding-top: 0.7rem;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 1.2rem auto 0;
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    /* navigation dots (simple anchor menu) */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      background: #fff6ed;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #eedbcb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(2px);
+      background-color: rgba(255,246,237,0.92);
+    }
+    .nav-link {
+      text-decoration: none;
+      font-weight: 600;
+      color: #7a4c2c;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      background: #fff0e4;
+    }
+    .nav-link:hover {
+      background: #d9b48b;
+      color: #2a241e;
+      transform: translateY(-2px);
+    }
+
+    /* main container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* section headers */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin: 2rem 0 1rem 0;
+      border-left: 6px solid #c18252;
+      padding-left: 1.2rem;
+      color: #3b2a1f;
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 1rem;
+      color: #7a624b;
+      margin-bottom: 2.5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* card grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: #ffffffea;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(0px);
+      border: 1px solid #f2e0d0;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -14px rgba(85, 53, 29, 0.2);
+      border-color: #dbbc9b;
+    }
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center 30%;
+      background-color: #b29782;
+      transition: transform 0.4s;
+    }
+    .card:hover .card-img {
+      transform: scale(1.02);
+    }
+    .card-content {
+      padding: 1.5rem 1.4rem 1.8rem;
+    }
+    .card-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #502f1a;
+    }
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #b6682c;
+      background: #fff0e2;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .location span {
+      font-size: 1rem;
+    }
+    .description {
+      color: #3e2e24;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .historic-fact {
+      background: #fef3e9;
+      padding: 0.7rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border-left: 3px solid #cb7b3c;
+      color: #4c351f;
+      margin-top: 0.8rem;
+    }
+
+    /* special feature: timeline section */
+    .timeline-banner {
+      background: #2c3e2b;
+      margin: 3rem 0 2rem;
+      border-radius: 40px;
+      padding: 2rem 2rem;
+      color: #ffefdf;
+      background-image: radial-gradient(circle at 10% 30%, #3f5a3a, #1f2a1c);
+    }
+    .timeline-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .timeline-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .timeline-item {
+      flex: 1;
+      min-width: 150px;
+      background: rgba(255,245,230,0.1);
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    .timeline-year {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: monospace;
+      color: #fbc490;
+    }
+    hr {
+      margin: 2rem 0;
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, #eedbcb, #c58f60, #eedbcb);
+    }
+    footer {
+      text-align: center;
+      background: #221c16;
+      color: #cfbcab;
+      padding: 2rem;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 2.2rem; }
+      .section-title { font-size: 1.8rem; }
+      .card-content h3 { font-size: 1.4rem; }
+      .grid { gap: 1.5rem; }
+      .timeline-flex { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>✨ Stone Town & Beyond ✨<br> Historical Sites of Zanzibar</h1>
+  <div class="tagline">Where spices, sea, and centuries whisper</div>
+  <p>The Zanzibar Archipelago carries layers of Swahili, Persian, Arab, Indian, and European heritage — each monument tells a story of trade, resilience, and fusion.</p>
+</header>
+
+<nav class="site-nav">
+  <a href="#stone-town" class="nav-link">🏛️ Stone Town</a>
+  <a href="#palaces-forts" class="nav-link">⚔️ Palaces & Forts</a>
+  <a href="#sacred-spots" class="nav-link">🕌 Sacred Sites</a>
+  <a href="#coastal-ruins" class="nav-link">🌊 Coastal Ruins</a>
+</nav>
+
+<main class="container">
+  <!-- short intro -->
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <p style="font-size:1.05rem; max-width: 850px; margin:0 auto; background: #fff2e6; padding: 1rem 1.8rem; border-radius: 60px;">
+      🌍 Zanzibar, the "Spice Islands," was the heart of the Indian Ocean trade. Its historical sites range from 19th-century sultan palaces to ancient Persian baths and slave market memorials.
+    </p>
+  </div>
+
+  <!-- ========== STONE TOWN SECTION ========= -->
+  <div id="stone-town">
+    <h2 class="section-title">🏝️ Stone Town • The Living Museum</h2>
+    <p class="section-sub">A UNESCO World Heritage site with labyrinthine alleys, carved doors, and centuries of Swahili coastal culture.</p>
+    <div class="grid">
+      <!-- House of Wonders -->
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Beit_al-Ajaib_%28House_of_Wonders%29%2C_Stone_Town%2C_Zanzibar.jpg/800px-BeiT_al-Ajaib_%28House_of_Wonders%29%2C_Stone_Town%2C_Zanzibar.jpg'); background-position: center 40%;"></div>
+        <div class="card-content">
+          <h3>House of Wonders</h3>
+          <div class="location"><span>📍</span> Forodhani Gardens, Stone Town</div>
+          <div class="description">Built in 1883 for Sultan Barghash, it was the first building in East Africa to have electricity and an elevator. The grand clock tower and massive carved doors celebrate Zanzibar's modernizing era.</div>
+          <div class="historic-fact">📜 Did you know? It was originally called "Beit al-Ajaib" — a symbol of Omani sultanate power. The building now houses the Swahili & Trade museum.</div>
+        </div>
+      </div>
+      <!-- Old Fort (Ngome Kongwe) -->
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Old_Fort_Stone_Town_Zanzibar.jpg/800px-Old_Fort_Stone_Town_Zanzibar.jpg'); background-position: center 50%;"></div>
+        <div class="card-content">
+          <h3>Old Fort (Ngome Kongwe)</h3>
+          <div class="location"><span>📍</span> Mizingani Road, Stone Town</div>
+          <div class="description">Built in the 17th century by Omani Arabs after expelling the Portuguese. The massive coral-stone fortress later served as a prison and now hosts cultural events, art shops, and an open-air amphitheater.</div>
+          <div class="historic-fact">⚔️ One of the oldest buildings in Stone Town — the walls once defended against sea attacks.</div>
+        </div>
+      </div>
+      <!-- Forodhani & Old Dispensary -->
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stone_Town_Zanzibar_old_dispensary.jpg/800px-Stone_Town_Zanzibar_old_dispensary.jpg'); background-position: center 20%;"></div>
+        <div class="card-content">
+          <h3>The Old Dispensary</h3>
+          <div class="location"><span>📍</span> Hurumzi Street, Stone Town</div>
+          <div class="description">A stunning example of Victorian-Indian architecture, built in 1894 by a wealthy Indian merchant. Ornate balconies, stained glass, and carved wood — a hidden gem reflecting Zanzibar's multicultural trade.</div>
+          <div class="historic-fact">🏥 It was built as a charitable dispensary for the poor and today operates as a cultural center.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PALACES & FORTS ========= -->
+  <div id="palaces-forts">
+    <h2 class="section-title">👑 Sultan's Legacy • Palaces & Fortifications</h2>
+    <p class="section-sub">Walk the corridors of sultans and explore strongholds that witnessed the peak of the Omani empire.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/People%27s_Palace_Museum%2C_Stone_Town.jpg/800px-People%27s_Palace_Museum%2C_Stone_Town.jpg'); background-position: center 45%;"></div>
+        <div class="card-content">
+          <h3>Sultan's Palace Museum</h3>
+          <div class="location"><span>📍</span> Mizingani Rd, Stone Town</div>
+          <div class="description">Built in the late 19th century for the sultans, this white palace with sea views showcases royal furniture, clocks, and portraits of the sultans. It reveals the opulent life before the 1964 revolution.</div>
+          <div class="historic-fact">👑 The palace witnessed the Zanzibar Revolution; Princess Salme (first Arab woman to write her memoir) once lived here.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Maruhubi_Palace_Ruins_Zanzibar.jpg/800px-Maruhubi_Palace_Ruins_Zanzibar.jpg'); background-position: center 35%;"></div>
+        <div class="card-content">
+          <h3>Maruhubi Palace Ruins</h3>
+          <div class="location"><span>📍</span> Maruhubi, near Stone Town</div>
+          <div class="description">Once a magnificent palace built by Sultan Barghash for his harem and guests. Inspired by Indian architecture, it had marble baths and gardens. Today, atmospheric ruins and a peaceful retreat.</div>
+          <div class="historic-fact">💧 A 19th-century aqueduct system supplied water to the palace — remnants of hydraulic engineering.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SACRED & MEMORIAL SITES ========= -->
+  <div id="sacred-spots">
+    <h2 class="section-title">🕊️ Memory & Spirit • Sacred & Memorial Sites</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Anglican_Cathedral_Christ_Church_Stone_Town.jpg/800px-Anglican_Cathedral_Christ_Church_Stone_Town.jpg'); background-position: center 40%;"></div>
+        <div class="card-content">
+          <h3>Christ Church Cathedral</h3>
+          <div class="location"><span>📍</span> Mkunazini, Stone Town</div>
+          <div class="description">Built in 1873–1887 on the site of the former slave market. The high altar stands exactly where the whipping post once was. A powerful memorial to the abolition of the slave trade.</div>
+          <div class="historic-fact">⛪ The cathedral's cross is made from the wood of the tree under which David Livingstone's heart was buried.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Slave_Market_Memorial_Zanzibar.jpg/800px-Slave_Market_Memorial_Zanzibar.jpg'); background-position: center 50%;"></div>
+        <div class="card-content">
+          <h3>Slave Market Memorial</h3>
+          <div class="location"><span>📍</span> Next to Christ Church, Stone Town</div>
+          <div class="description">A moving underground sculpture and remembrance room that honors the millions of enslaved people who passed through Zanzibar’s markets. It includes the actual chambers where slaves were held.</div>
+          <div class="historic-fact">🕯️ Zanzibar was once the largest slave trading hub of East Africa — over 50,000 enslaved people passed annually in the 19th century.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kizimkazi_Mosque_inscription.jpg/800px-Kizimkazi_Mosque_inscription.jpg'); background-position: center 35%;"></div>
+        <div class="card-content">
+          <h3>Kizimkazi Mosque</h3>
+          <div class="location"><span>📍</span> Kizimkazi village, southern Zanzibar</div>
+          <div class="description">One of the oldest Islamic buildings in East Africa, with a kufic inscription dating to 1107 CE. Though rebuilt, the prayer niches and coral stone structure show early Swahili-Islamic heritage.</div>
+          <div class="historic-fact">🕌 The mosque still serves the local community, and nearby you can see humpback dolphins.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== COASTAL RUINS & BEYOND ========= -->
+  <div id="coastal-ruins">
+    <h2 class="section-title">🏝️ Lost Kingdoms • Coastal Ruins & Palaces</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mkunazini_Ruins.jpg/800px-Mkunazini_Ruins.jpg'); background-position: center 25%;"></div>
+        <div class="card-content">
+          <h3>Mtoni Palace Ruins</h3>
+          <div class="location"><span>📍</span> Mtoni, north of Stone Town</div>
+          <div class="description">The childhood home of Princess Salme, this romantic ruin by the sea was the first major palace built by Sultan Said bin Sultan. Overgrown baobabs and stone arches evoke faded grandeur.</div>
+          <div class="historic-fact">📖 Princess Salme wrote "Memoirs of an Arabian Princess from Zanzibar" — a rare glimpse into royal harem life.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Chuini_Palace_Ruins.jpg/800px-Chuini_Palace_Ruins.jpg'); background-position: center 45%;"></div>
+        <div class="card-content">
+          <h3>Chuini Palace & Fort</h3>
+          <div class="location"><span>📍</span> Chuini, ~10km from Stone Town</div>
+          <div class="description">A late 19th-century palace and military fort built by Sultan Barghash, used as a summer retreat. Includes remains of a bath, defensive walls, and a small mosque — panoramic Indian Ocean views.</div>
+          <div class="historic-fact">🔭 The palace was bombarded by the British in 1896 during the Anglo-Zanzibar War — the shortest war in history (38 minutes).</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Persian_Baths_Zanzibar.jpg/800px-Persian_Baths_Zanzibar.jpg'); background-position: center 30%;"></div>
+        <div class="card-content">
+          <h3>Kidichi Persian Baths</h3>
+          <div class="location"><span>📍</span> Kidichi, near Zanzibar's spice farms</div>
+          <div class="description">Built by Sultan Said bin Sultan for his Persian wife, Princess Shahrazad. The hammam-style bathhouse features intricate star-shaped pools, steam rooms, and Persian archways — now a fascinating ruin.</div>
+          <div class="historic-fact">🛁 Restored with original hot & cold water systems, showing the sophisticated lifestyle of 19th-century Zanzibar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline extra: historical milestones -->
+  <div class="timeline-banner">
+    <h3>📜 Zanzibar at a glance: Centuries of Heritage</h3>
+    <div class="timeline-flex">
+      <div class="timeline-item"><div class="timeline-year">~1000 CE</div> Persian & Arab traders settle, build stone towns</div>
+      <div class="timeline-item"><div class="timeline-year">1503-1698</div> Portuguese rule; Omani Arabs expel them</div>
+      <div class="timeline-item"><div class="timeline-year">1832</div> Sultan Said bin Sultan moves capital to Stone Town</div>
+      <div class="timeline-item"><div class="timeline-year">1896</div> Anglo-Zanzibar War (38 min) · British protectorate</div>
+      <div class="timeline-item"><div class="timeline-year">1964</div> Zanzibar Revolution → unification with Tanganyika</div>
+    </div>
+    <p style="text-align: center; margin-top: 1.2rem; font-size: 0.9rem;">✨ Each ruin, fort, and palace echoes the fusion of Africa, Arabia, India, and Europe</p>
+  </div>
+
+  <hr>
+
+  <!-- extra note: spice & cultural heritage -->
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; background: #fff5ec; border-radius: 48px; padding: 1.5rem 2rem;">
+    <div style="flex:1">
+      <h3 style="font-family: 'Playfair Display'; font-size: 1.6rem;">🌿 The Spice Islands Heritage</h3>
+      <p>Beyond stone monuments, Zanzibar’s history is intertwined with cloves, nutmeg, and cinnamon. The old spice plantations (like the famous Kidichi and Kizimbani) still operate, preserving the agricultural traditions that once made Zanzibar the world’s leading clove producer.</p>
+    </div>
+    <div style="background:#dbbd9b; border-radius: 32px; padding: 0.8rem 1.5rem; text-align:center;">
+      <span style="font-size: 2rem;">🧂🌶️</span><br>
+      <strong>Did you know?</strong><br>Cloves were introduced in 1818 and soon became Zanzibar’s economic backbone.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>✨ Discover the living history of Zanzibar — where the Indian Ocean winds still murmur tales of sultans, sailors, and freedom ✨</p>
+  <p style="margin-top: 0.8rem;">📖 UNESCO World Heritage | Stone Town | For educational & travel inspiration | 2025</p>
+  <p style="font-size: 0.7rem; opacity: 0.7;">Images used are representative & under Wikimedia Commons / public domain aesthetics.</p>
+</footer>
+
+</body>
+</html>
